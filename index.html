@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>THIMMAPURAM INDHU REDDY — Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa6b2;
+      --accent:#9333ea;
+      --accent-2:#06b6d4;
+      --glass: rgba(255,255,255,0.04);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, sans-serif;
+      background: linear-gradient(180deg, #f7f9fc 0%, #ffffff 100%);
+      color: #071023;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(6px);
+      background: rgba(255,255,255,0.7);
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      z-index: 40;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 32px; }
+
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 700; letter-spacing: 0.6px; }
+    nav ul { display: flex; gap: 18px; list-style: none; padding: 0; margin: 0; }
+    nav a { padding: 8px 12px; border-radius: 8px; font-weight: 600; }
+    nav a:hover { background: var(--glass); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 28px;
+      align-items: center;
+      padding: 60px 0;
+    }
+
+    .intro h1 { font-size: 34px; margin: 0 0 10px; }
+    .intro p { margin: 0 0 18px; color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .profile-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.8));
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15,23,36,0.06);
+      text-align: center;
+    }
+
+    iframe.profile-photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 12px;
+      margin: 10px auto 12px;
+      border: 6px solid white;
+    }
+
+    section { padding: 60px 0; border-top: 1px solid rgba(11,18,32,0.04); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 18px; }
+
+    .card {
+      background: white;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(11,18,32,0.04);
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(11,18,32,0.08);
+    }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+
+    .projects .project { display: flex; flex-direction: column; gap: 12px; }
+    .project img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; }
+
+    footer { padding: 24px 0; color: var(--muted); text-align: center; }
+    .contact-links { display: flex; gap: 12px; justify-content: center; }
+    .chip { padding: 8px 12px; border-radius: 999px; background: #eef2ff; font-weight: 600; }
+
+    /* Cover Page */
+    .cover-page {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      background: linear-gradient(180deg, #e0e7ff 0%, #f9fafb 100%);
+      color: #0b1220;
+    }
+
+    .cover-page h1 { font-size: 38px; margin-bottom: 10px; color: #1e3a8a; }
+    .cover-page h2 { font-size: 28px; margin: 6px 0; color: #1e40af; }
+    .cover-page h3 { font-size: 20px; margin: 4px 0; color: #334155; }
+    .cover-page p { margin: 4px 0; font-weight: 600; }
+    .cover-page .divider { width: 80px; height: 4px; background: var(--accent); margin: 20px 0; border-radius: 10px; }
+    .cover-page small { color: #6b7280; }
+
+    @media (max-width:880px) {
+      .hero { grid-template-columns: 1fr; }
+      .profile-card { order: -1; }
+    }
+
+    /* Certificates Grid Responsive */
+    .certificates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .certificates-grid a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- ===== COVER PAGE ===== -->
+  <section class="cover-page">
+    <h1>SRM INSTITUTE OF SCIENCE AND TECHNOLOGY</h1>
+    <h2>FACULTY OF ENGINEERING AND TECHNOLOGY</h2>
+    <h3>SCHOOL OF COMPUTING</h3>
+    <div class="divider"></div>
+    <h2>PORTFOLIO</h2>
+    <p><strong>Course:</strong> 21CSC203P – Advanced Programming Practice</p>
+    <p><strong>Student Name:</strong> THIMMAPURAM INDHU REDDY</p>
+    <p><strong>Register Number:</strong> RA2411003011099</p>
+    <p><strong>Department:</strong> Computing Technologies (CSE Core)</p>
+    <p><strong>Academic Year:</strong> 2024–2028</p>
+    <br>
+    <small>OCTOBER 2025</small>
+  </section>
+
+  <!-- ===== MAIN PORTFOLIO ===== -->
+  <header>
+    <div class="container nav">
+      <div class="brand">THIMMAPURAM INDHU REDDY</div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#certificates">Certificates</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="intro">
+        <h1>Hi, I’m <span style="color:var(--accent)">Indhu Reddy</span> 👋</h1>
+        <p>I am a B.Tech 2nd-year Computer Science student at SRM Institute of Science and Technology (2024–2028). Passionate about programming with C, C++, Python, and Java — building projects and learning software development.</p>
+        <div style="display:flex;gap:12px;">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn" style="background:transparent;color:var(--accent);border:2px solid var(--accent);" href="#contact">Contact</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <iframe class="profile-photo" src="https://drive.google.com/file/d/1k_aRbz6gKP7TtdqcmqBMzqvRfu3jAFbl/preview" allow="autoplay"></iframe>
+        <div style="font-weight:700">THIMMAPURAM INDHU REDDY</div>
+        <div style="color:var(--muted);font-weight:600">B.Tech CSE — SRM Institute (2024–2028)</div>
+        <div style="margin-top:12px;display:flex;gap:10px;justify-content:center;">
+          <a class="chip" href="https://www.linkedin.com/in/indhu-reddy-0211b0381/" target="_blank">LinkedIn</a>
+          <a class="chip" href="https://github.com/indhureddy112" target="_blank">GitHub</a>
+          <a class="chip" href="https://www.hackerrank.com/profile/it0209" target="_blank">HackerRank</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About</h2>
+      <p>I am a dedicated and enthusiastic Computer Science student at SRM Institute of Science and Technology. I enjoy solving coding challenges, building desktop and web applications using Java, and exploring software development and data structures.</p>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills" style="margin-top:12px">
+        <div class="skill">C</div>
+        <div class="skill">C++</div>
+        <div class="skill">Python</div>
+        <div class="skill">Java</div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="grid-3 projects" style="margin-top:16px">
+        <div class="card project">
+          <img src="https://pixabay.com/get/g8d038b4449a5c82fdf868e4c3db9ac01a2374442fce4e6f6f9b5cf8a2a7c9186cd2e17b5086e39ed87f3b3dece49cd635792d8e16b4edfc2380c8a2d453c6b90_640.png" alt="Calculator App">
+          <div>
+            <h3>Calculator App (Java)</h3>
+            <p>GUI calculator using Java Swing for arithmetic operations. Showcases event-driven programming.</p>
+          </div>
+        </div>
+        <div class="card project">
+          <img src="https://t4.ftcdn.net/jpg/02/60/76/29/360_F_260762967_8guAnDnSzO9DlLLVRDijSOH7sOCS0scR.jpg" alt="Billing System">
+          <div>
+            <h3>Billing System (Java)</h3>
+            <p>A desktop billing application using Java Swing to manage product details, calculate totals, and generate bills. Demonstrates event-driven programming and practical application of Java concepts.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section id="certificates">
+      <h2>Certificates & Achievements</h2>
+      <div class="certificates-grid" style="margin-top:16px;">
+        <div class="card">
+          <strong>Hackathon Certificate</strong><br>
+          <a href="https://drive.google.com/file/d/1YnJ5RRVaI72weRIGasdCya9PdifMu8bE/view?usp=drivesdk" target="_blank">View Certificate</a>
+        </div>
+        <div class="card">
+          <strong>Internship Certificate</strong><br>
+          <a href="https://drive.google.com/file/d/1DLCCDWqc8jj0kt8JrxLWUntXxKGW21V9/view?usp=drivesdk" target="_blank">View Certificate</a>
+        </div>
+        <div class="card">
+          <strong>HackerRank Certificate</strong><br>
+          <a href="https://drive.google.com/file/d/1nyAh0eL90t2PaHSn4okHaGCVGWtq_n7o/view?usp=drivesdk" target="_blank">View Certificate</a>
+        </div>
+        <div class="card">
+          <strong>eCurriculum Certificate</strong><br>
+          <a href="https://drive.google.com/file/d/1OMH1fJ0h0fUY0CNTmOdkE6uB-SwdB3I2/view?usp=drivesdk" target="_blank">View Certificate</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p style="color:var(--muted)">Have a project or want to connect? Send me a message — it will open your email app.</p>
+      <form onsubmit="sendMail(event)">
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input type="text" id="name" placeholder="Your name" required style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6e8eb">
+          <input type="email" id="email" placeholder="Your email" required style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6e8eb">
+        </div>
+        <textarea id="message" placeholder="Message" required style="width:100%;margin-top:8px;padding:10px;border-radius:8px;border:1px solid #e6e8eb;min-height:120px"></textarea>
+        <div style="margin-top:8px">
+          <button class="btn" type="submit">Send Message</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Thimmapuram Indhu Reddy — Portfolio</p>
+  </footer>
+
+  <script>
+    function sendMail(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      window.location.href = `mailto:it0209@srmist.edu.in?subject=Portfolio Message from ${name}&body=${message}%0A%0AFrom: ${email}`;
+    }
+  </script>
+</body>
+</html>
